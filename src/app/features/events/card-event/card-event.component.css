@@ -1,0 +1,404 @@
+/* ===== DESIGN ÉPURÉ ET PROFESSIONNEL - STYLE MODERNE ===== */
+
+/* Card container - Minimal et raffiné */
+.card {
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  height: 100%;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  border-color: #dee2e6;
+}
+
+/* Image wrapper - Compact et net */
+.card-img-wrapper {
+  position: relative;
+  overflow: hidden;
+  height: 240px;
+  background: #f8f9fa;
+}
+
+.card-img-top {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.card:hover .card-img-top {
+  transform: scale(1.05);
+}
+
+/* Places badge - Discret et fonctionnel */
+.places-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #ffffff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: #198754;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e9ecef;
+}
+
+.places-badge.sold-out {
+  background: #dc3545;
+  color: #ffffff;
+  border-color: #dc3545;
+}
+
+/* Card body - Espacé et lisible */
+.card-body {
+  padding: 1.5rem;
+}
+
+/* Header section - Aligné et équilibré */
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.4;
+  color: #212529;
+  flex: 1;
+}
+
+.price-tag {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0d6efd;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Info section - Icônes intégrées */
+.info-section {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.location,
+.date {
+  font-size: 0.875rem;
+  color: #6c757d;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 500;
+}
+
+/* Description - Concise et fluide */
+.description {
+  font-size: 0.9rem;
+  color: #495057;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Like section - Sobre et interactif */
+.like-section {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.btn-like {
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 8px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  color: #6c757d;
+}
+
+.btn-like:hover {
+  background: #e9ecef;
+  border-color: #adb5bd;
+  transform: translateY(-1px);
+}
+
+.btn-like.active {
+  background: #f8d7da;
+  border-color: #f5c2c7;
+  color: #dc3545;
+}
+
+.btn-like.active:hover {
+  background: #f1aeb5;
+  border-color: #e8b7c3;
+}
+
+.heart {
+  font-size: 1.1rem;
+}
+
+.like-count {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Action buttons - Direct et clair */
+.action-buttons {
+  margin-bottom: 1rem;
+}
+
+.btn-buy {
+  width: 100%;
+  background: #0d6efd;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: white;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(13, 110, 253, 0.2);
+}
+
+.btn-buy:hover:not(:disabled) {
+  background: #0b5ed7;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+
+.btn-buy:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-buy:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+  opacity: 0.65;
+  box-shadow: none;
+}
+
+/* Details section - Minimal */
+.details-section {
+  padding-top: 1rem;
+  border-top: 1px solid #e9ecef;
+  margin-bottom: 0.75rem;
+}
+
+.details-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: #0d6efd;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+  padding: 6px;
+  border-radius: 6px;
+}
+
+.details-link:hover {
+  background: #f8f9fa;
+  color: #0a58ca;
+}
+
+.arrow {
+  transition: transform 0.2s ease;
+  font-size: 1rem;
+}
+
+.details-link:hover .arrow {
+  transform: translateX(2px);
+}
+
+/* Action row - Aligné horizontalement */
+.action-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-top: 1px solid #e9ecef;
+  gap: 0.75rem;
+}
+
+.action-row a {
+  font-weight: 500;
+  font-size: 0.8rem;
+  text-decoration: none;
+  color: #0d6efd;
+  transition: 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.action-row a:hover {
+  background: #f8f9fa;
+  color: #0a58ca;
+}
+
+/* Admin actions - Cohérent et simple */
+.admin-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e9ecef;
+}
+
+.btn-admin-delete,
+.btn-admin-edit {
+  flex: 1;
+  border: none;
+  color: white;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-admin-delete {
+  background: #dc3545;
+}
+
+.btn-admin-delete:hover {
+  background: #bb2d3b;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+}
+
+.btn-admin-edit {
+  background: #0d6efd;
+}
+
+.btn-admin-edit:hover {
+  background: #0b5ed7;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(13, 110, 253, 0.3);
+}
+
+/* Responsive - Mobile first */
+@media (max-width: 768px) {
+  .card-img-wrapper {
+    height: 200px;
+  }
+  
+  .card-body {
+    padding: 1.25rem;
+  }
+  
+  .card-title {
+    font-size: 1.125rem;
+  }
+  
+  .price-tag {
+    font-size: 1.375rem;
+  }
+  
+  .header-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .info-section {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .action-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .action-row a {
+    justify-content: center;
+  }
+
+  .admin-actions {
+    flex-direction: column;
+  }
+
+  .btn-admin-delete,
+  .btn-admin-edit {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .card-img-wrapper {
+    height: 180px;
+  }
+
+  .card-title {
+    font-size: 1rem;
+  }
+
+  .price-tag {
+    font-size: 1.25rem;
+  }
+
+  .btn-buy {
+    padding: 10px 16px;
+  }
+}
+
+/* Animation d'entrée - Fluide */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fadeInUp 0.4s ease-out both;
+}
+
+/* Stagger animation pour plusieurs cards */
+.card:nth-child(1) { animation-delay: 0.05s; }
+.card:nth-child(2) { animation-delay: 0.1s; }
+.card:nth-child(3) { animation-delay: 0.15s; }
+.card:nth-child(4) { animation-delay: 0.2s; }
+.card:nth-child(5) { animation-delay: 0.25s; }
+.card:nth-child(6) { animation-delay: 0.3s; }

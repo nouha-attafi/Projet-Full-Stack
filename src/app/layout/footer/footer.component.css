@@ -1,0 +1,207 @@
+/* Footer moderne et épuré */
+footer {
+  background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+  position: relative;
+  margin-top: auto;
+  border-top: 1px solid #30363d;
+  animation: slideInUp 0.6s ease-out;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #238636 0%, #58a6ff 50%, #da3633 100%);
+  opacity: 0.8;
+}
+
+footer .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Branding section */
+footer h5 {
+  color: #f0f6fc;
+  font-weight: 700;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  letter-spacing: -0.025em;
+  animation: fadeInLeft 0.8s ease 0.1s both;
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+footer .text-secondary {
+  color: #8b949e !important;
+  line-height: 1.5;
+  font-size: 0.9rem;
+}
+
+footer .text-muted {
+  color: #6e7681 !important;
+  font-size: 0.8rem;
+}
+
+/* Section headers */
+footer h6 {
+  color: #f0f6fc;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  position: relative;
+  padding-bottom: 0.5rem;
+  animation: fadeInUp 0.8s ease 0.2s both;
+}
+
+footer h6::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 30px;
+  height: 2px;
+  background: #58a6ff;
+  border-radius: 1px;
+  transition: width 0.3s ease;
+}
+
+footer .col:hover h6::after {
+  width: 50px;
+}
+
+/* Links styling */
+footer ul {
+  list-style: none;
+  padding: 0;
+  animation: fadeInUp 0.8s ease 0.3s both;
+}
+
+footer ul li {
+  margin-bottom: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+footer ul li:hover {
+  transform: translateX(4px);
+}
+
+footer .link-light {
+  color: #8b949e !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+footer .link-light:hover {
+  color: #f0f6fc !important;
+}
+
+footer .link-light i {
+  font-size: 0.9rem;
+  transition: transform 0.2s ease;
+}
+
+footer .link-light:hover i {
+  transform: scale(1.1);
+}
+
+/* Bottom border section */
+footer .border-top {
+  border-top: 1px solid #30363d !important;
+  background: rgba(13, 17, 23, 0.8);
+  backdrop-filter: blur(8px);
+}
+
+footer .border-top .small {
+  color: #8b949e !important;
+  font-weight: 500;
+}
+
+/* Bouton premium */
+footer .btn-outline-light {
+  color: #f0f6fc;
+  border: 1px solid #8b949e;
+  background: transparent;
+  font-weight: 500;
+  padding: 0.4rem 1.2rem;
+  border-radius: 20px;
+  transition: all 0.2s ease;
+}
+
+footer .btn-outline-light:hover {
+  color: #0d1117;
+  background: #f0f6fc;
+  border-color: #f0f6fc;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(88, 166, 255, 0.2);
+}
+
+footer .btn-outline-light i {
+  font-size: 0.9rem;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  footer h5 {
+    font-size: 1.3rem;
+  }
+
+  footer h6 {
+    font-size: 0.95rem;
+    margin-top: 1rem;
+  }
+
+  footer .border-top .container {
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: center;
+  }
+
+  footer .btn-outline-light {
+    width: 100%;
+  }
+
+  footer ul li:hover {
+    transform: translateX(0);
+  }
+}
+
+/* Animations pour colonnes */
+footer .col-lg-4:first-child {
+  animation-delay: 0.1s;
+}
+
+footer .col-lg-4:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+footer .col-lg-4:last-child {
+  animation-delay: 0.3s;
+}

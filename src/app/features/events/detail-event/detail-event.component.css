@@ -1,0 +1,118 @@
+.event-detail-card {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  max-width: 700px;
+  margin: 1.5rem auto;
+  transition: all 0.3s ease;
+  border: 1px solid #e9ecef;
+}
+
+.event-detail-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.event-img-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.event-img {
+  width: 100%;
+  max-height: 350px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.event-detail-card:hover .event-img {
+  transform: scale(1.02);
+}
+
+.places-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #ffffff;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  color: #198754;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e9ecef;
+}
+
+.places-badge.sold-out {
+  background: #dc3545;
+  color: #ffffff;
+  border-color: #dc3545;
+}
+
+.event-body {
+  padding: 1.25rem;
+}
+
+.event-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #212529;
+  margin-bottom: 0.75rem;
+}
+
+.event-description {
+  font-size: 0.95rem;
+  color: #6c757d;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.event-meta p {
+  font-size: 0.875rem;
+  color: #6c757d;
+  margin: 0.25rem 1rem 0.25rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.event-actions .btn-buy {
+  background: #0d6efd;
+  color: white;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  transition: all 0.2s ease;
+}
+
+.event-actions .btn-buy:hover:not(:disabled) {
+  background: #0b5ed7;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+
+.event-actions .btn-share {
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.event-actions .btn-share:hover {
+  background: #e9ecef;
+}
+
+@media (max-width: 768px) {
+  .event-detail-card {
+    margin: 1rem;
+  }
+  .event-title {
+    font-size: 1.25rem;
+  }
+  .event-img {
+    max-height: 220px;
+  }
+}

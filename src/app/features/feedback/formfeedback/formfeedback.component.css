@@ -1,0 +1,306 @@
+/* ===== FEEDBACK FORM - DESIGN ÉPURÉ ===== */
+
+.feedback-container {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 32px;
+  background: #ffffff;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.feedback-container:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-1px);
+}
+
+/* Titre du formulaire */
+.feedback-container h2 {
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: #212529;
+  margin: 0 0 24px 0;
+  text-align: center;
+  letter-spacing: -0.25px;
+}
+
+/* Rating stars - Style minimal */
+.rating {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 24px;
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  border: 1px solid #dee2e6;
+}
+
+.rating span {
+  font-size: 40px;
+  cursor: pointer;
+  color: #dee2e6;
+  transition: all 0.2s ease;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.05));
+  position: relative;
+}
+
+.rating span:hover {
+  color: #ffc107;
+  transform: scale(1.1);
+}
+
+.rating span.selected {
+  color: #ffc107;
+  transform: scale(1.05);
+  animation: starPop 0.3s ease-out;
+}
+
+@keyframes starPop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+/* Textarea - Style sobre */
+textarea.form-control {
+  height: 120px;
+  resize: none;
+  padding: 12px 14px;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #212529;
+  background: #ffffff;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+textarea.form-control:hover {
+  border-color: #adb5bd;
+  background: #f8f9fa;
+}
+
+textarea.form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+  outline: none;
+  background: #ffffff;
+}
+
+textarea.form-control::placeholder {
+  color: #adb5bd;
+  font-weight: 400;
+}
+
+/* Button - Style minimal */
+.btn.btn-success {
+  width: 100%;
+  padding: 12px 20px;
+  background: #0d6efd;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.25px;
+  box-shadow: 0 2px 6px rgba(13, 110, 253, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn.btn-success::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.4s ease;
+}
+
+.btn.btn-success:hover {
+  background: #0b5ed7;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(13, 110, 253, 0.3);
+}
+
+.btn.btn-success:hover::before {
+  left: 100%;
+}
+
+.btn.btn-success:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 3px rgba(13, 110, 253, 0.2);
+}
+
+.btn.btn-success:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  opacity: 0.65;
+}
+
+/* Spacing utilities */
+.mt-3 {
+  margin-top: 18px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .feedback-container {
+    margin: 30px 16px;
+    padding: 24px 20px;
+    border-radius: 10px;
+  }
+
+  .feedback-container h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
+  .rating {
+    gap: 4px;
+    padding: 12px;
+    margin-bottom: 20px;
+  }
+
+  .rating span {
+    font-size: 36px;
+  }
+
+  textarea.form-control {
+    height: 100px;
+    padding: 10px 12px;
+  }
+
+  .btn.btn-success {
+    padding: 10px 16px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .feedback-container {
+    margin: 20px 12px;
+    padding: 20px 16px;
+    border-radius: 8px;
+  }
+
+  .feedback-container h2 {
+    font-size: 1.25rem;
+    margin-bottom: 18px;
+  }
+
+  .rating {
+    gap: 3px;
+    padding: 10px;
+    margin-bottom: 18px;
+  }
+
+  .rating span {
+    font-size: 32px;
+  }
+
+  textarea.form-control {
+    height: 90px;
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+
+  .btn.btn-success {
+    padding: 10px 14px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Animation d'entrée */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.98) translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.feedback-container {
+  animation: fadeInScale 0.4s ease-out;
+}
+
+/* Animation pour le rating */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rating {
+  animation: slideDown 0.4s ease-out 0.1s both;
+}
+
+/* Animation pour le textarea */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+textarea.form-control {
+  animation: fadeIn 0.4s ease-out 0.2s both;
+}
+
+/* Animation pour le bouton */
+.btn.btn-success {
+  animation: fadeIn 0.4s ease-out 0.3s both;
+}
+
+/* Effet de focus sur tout le container */
+.feedback-container:focus-within {
+  border-color: #0d6efd;
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.1);
+}
+
+/* Style pour les étoiles non sélectionnées au hover */
+.rating:hover span:not(.selected) {
+  color: #dee2e6;
+}
+
+.rating span:hover ~ span {
+  color: #dee2e6;
+}
+
+/* Indicateur de caractères (optionnel) */
+.feedback-container::after {
+  content: '';
+  display: block;
+  height: 1px;
+  background: #e9ecef;
+  margin-top: 18px;
+  border-radius: 1px;
+  opacity: 0.5;
+}

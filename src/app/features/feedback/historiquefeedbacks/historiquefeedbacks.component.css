@@ -1,0 +1,370 @@
+/* ===== FEEDBACK LIST - DESIGN ÉPURÉ ===== */
+
+/* Container général */
+.feedback-container {
+  margin-top: 2rem;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 1rem;
+}
+
+/* Titre principal */
+.feedback-container h2 {
+  font-size: 2.25rem;
+  font-weight: 500;
+  color: #212529;
+  margin-bottom: 2rem;
+  letter-spacing: -0.25px;
+  text-align: center;
+}
+
+/* Alert info - Style sobre */
+.alert.alert-info {
+  background: #e3f2fd;
+  border: none;
+  border-left: 3px solid #0d6efd;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  color: #495057;
+  font-weight: 400;
+  font-size: 0.95rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Row spacing */
+.row {
+  gap: 0;
+}
+
+.col-12 {
+  margin-bottom: 1.5rem;
+}
+
+/* Feedback card - Layout horizontal minimal */
+.feedback-card {
+  display: flex;
+  background: #ffffff;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.feedback-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: #0d6efd;
+  transform: scaleY(0);
+  transition: transform 0.2s ease;
+}
+
+.feedback-card:hover::before {
+  transform: scaleY(1);
+}
+
+.feedback-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  border-color: #dee2e6;
+}
+
+/* Image à gauche - Style net */
+.feedback-card img {
+  width: 160px;
+  min-width: 160px;
+  height: 160px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.feedback-card:hover img {
+  transform: scale(1.02);
+}
+
+/* Contenu à droite */
+.feedback-content {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Section info */
+.feedback-content > div:first-child {
+  flex: 1;
+}
+
+/* Titre du feedback */
+.feedback-title {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+  color: #212529;
+  line-height: 1.4;
+}
+
+/* Message du feedback */
+.feedback-message {
+  font-size: 0.95rem;
+  color: #6c757d;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Note avec étoiles */
+.feedback-rate {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  font-size: 1rem;
+  color: #ffc107;
+  background: #fff3cd;
+  padding: 6px 12px;
+  border-radius: 8px;
+  margin-bottom: 0;
+  width: fit-content;
+  box-shadow: 0 1px 2px rgba(255, 193, 7, 0.2);
+}
+
+/* Footer avec boutons */
+.feedback-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e9ecef;
+}
+
+/* Boutons d'action - Style minimal */
+.btn-feedback-edit,
+.btn-feedback-delete {
+  font-weight: 500;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-feedback-edit {
+  background: #0d6efd;
+  color: white;
+  box-shadow: 0 1px 3px rgba(13, 110, 253, 0.2);
+}
+
+.btn-feedback-edit:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(13, 110, 253, 0.3);
+}
+
+.btn-feedback-edit:active {
+  transform: translateY(0);
+}
+
+.btn-feedback-delete {
+  background: #dc3545;
+  color: white;
+  box-shadow: 0 1px 3px rgba(220, 53, 69, 0.2);
+}
+
+.btn-feedback-delete:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(220, 53, 69, 0.3);
+}
+
+.btn-feedback-delete:active {
+  transform: translateY(0);
+}
+
+/* Responsive - Tablet */
+@media (max-width: 992px) {
+  .feedback-card img {
+    width: 140px;
+    min-width: 140px;
+    height: 140px;
+  }
+
+  .feedback-content {
+    padding: 1.25rem;
+  }
+
+  .feedback-title {
+    font-size: 1.125rem;
+  }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 768px) {
+  .feedback-container {
+    margin-top: 1.5rem;
+    padding: 0 0.75rem;
+  }
+
+  .feedback-container h2 {
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .feedback-card {
+    flex-direction: column;
+    border-radius: 10px;
+  }
+
+  .feedback-card img {
+    width: 100%;
+    min-width: 100%;
+    height: 180px;
+  }
+
+  .feedback-content {
+    padding: 1.25rem;
+  }
+
+  .feedback-title {
+    font-size: 1.125rem;
+  }
+
+  .feedback-message {
+    font-size: 0.9rem;
+    -webkit-line-clamp: 4;
+  }
+
+  .feedback-footer {
+    justify-content: stretch;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .btn-feedback-edit,
+  .btn-feedback-delete {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Responsive - Small mobile */
+@media (max-width: 576px) {
+  .feedback-container h2 {
+    font-size: 1.5rem;
+  }
+
+  .feedback-card {
+    border-radius: 8px;
+  }
+
+  .feedback-card img {
+    height: 160px;
+  }
+
+  .feedback-content {
+    padding: 1rem;
+  }
+
+  .feedback-title {
+    font-size: 1rem;
+  }
+
+  .feedback-message {
+    font-size: 0.875rem;
+  }
+
+  .feedback-rate {
+    font-size: 0.95rem;
+    padding: 4px 10px;
+  }
+
+  .btn-feedback-edit,
+  .btn-feedback-delete {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Animations d'entrée */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.feedback-card {
+  animation: fadeInUp 0.4s ease-out both;
+}
+
+/* Stagger animation pour plusieurs cards */
+.col-12:nth-child(1) .feedback-card { animation-delay: 0.1s; }
+.col-12:nth-child(2) .feedback-card { animation-delay: 0.2s; }
+.col-12:nth-child(3) .feedback-card { animation-delay: 0.3s; }
+.col-12:nth-child(4) .feedback-card { animation-delay: 0.4s; }
+.col-12:nth-child(5) .feedback-card { animation-delay: 0.5s; }
+.col-12:nth-child(6) .feedback-card { animation-delay: 0.6s; }
+
+/* Animation du titre */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.feedback-container h2 {
+  animation: slideDown 0.4s ease-out;
+}
+
+/* Empty state animation */
+.alert.alert-info {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+/* Hover effect sur l'image */
+.feedback-card img {
+  filter: brightness(0.98);
+}
+
+.feedback-card:hover img {
+  filter: brightness(1);
+}
+
+/* Loading state (optionnel) */
+.feedback-card.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Effet de focus sur les boutons */
+.btn-feedback-edit:focus,
+.btn-feedback-delete:focus {
+  outline: 2px solid rgba(13, 110, 253, 0.3);
+  outline-offset: 1px;
+}
+
+.btn-feedback-delete:focus {
+  outline-color: rgba(220, 53, 69, 0.3);
+}

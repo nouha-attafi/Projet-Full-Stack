@@ -1,0 +1,71 @@
+<div *ngIf="e.title === searchValue || searchValue == null">
+  <div class="card h-100 shadow-md">
+    <!-- Image wrapper -->
+    <div class="card-img-wrapper">
+      <img src="{{ e.imageUrl }}" class="card-img-top img-fluid" alt="{{ e.title }}">
+
+      <!-- Places badge -->
+      <div class="places-badge"
+           [ngClass]="{'sold-out': e.nbplaces == 0}">
+        <i class="bi bi-ticket-perforated" *ngIf="e.nbplaces > 0"></i>
+        <i class="bi bi-x-circle" *ngIf="e.nbplaces == 0"></i>
+        {{ e.nbplaces == 0 ? 'Sold Out' : e.nbplaces + ' places' }}
+      </div>
+    </div>
+
+    <div class="card-body">
+      <!-- HEADER : Title + Price -->
+      <div class="header-section">
+        <h5 class="card-title"
+            [ngStyle]="{'color': e.nbplaces == 0 ? '#dc3545' : '#198754'}">
+          <i class="bi bi-star-fill me-1"></i>
+          {{ e.title }}
+        </h5>
+
+        <p class="price-tag">
+          <i class="bi bi-currency-euro me-1"></i>
+          {{ e.price | euro }}
+        </p>
+      </div>
+
+      <!-- INFO SECTION -->
+      <div class="info-section">
+        <p class="location">
+          <i class="bi bi-geo-alt me-1"></i>
+          {{ e.location | uppercase }}
+        </p>
+        <p class="date">
+          <i class="bi bi-calendar-event me-1"></i>
+          {{ e.date }}
+        </p>
+      </div>
+
+      <!-- DESCRIPTION -->
+      <p class="description">
+        {{ e.description }}
+      </p>
+
+      <!-- LIKE SECTION -->
+      <div class="like-section">
+        <button
+          class="btn-like"
+          [ngClass]="{'active': e.nblikes >= 5}"
+          (click)="likeEvent(e)">
+          <i class="bi bi-heart" [ngClass]="{'text-danger': e.nblikes >= 5}"></i>
+          <span class="like-count">{{ e.nblikes }}</span>
+          Likes
+        </button>
+      </div>
+
+      <!-- BUY BUTTON -->
+      <div class="action-buttons">
+        <button class="btn-buy"
+                [disabled]="e.nbplaces == 0"
+                (click)="nbrPlaceDecr(e)">
+          <i class="bi bi-cart-plus me-2"></i>
+          Buy Ticket
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

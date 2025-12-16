@@ -1,0 +1,337 @@
+/* Hero Section - Design Épuré et Moderne */
+section.bg-light {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 4rem 0 !important;
+  border-bottom: 1px solid #dee2e6;
+}
+
+section.bg-light::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(13, 110, 253, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 30%, rgba(25, 135, 84, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+section.bg-light::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(180deg, transparent 0%, #ffffff 100%);
+  pointer-events: none;
+}
+
+section.bg-light .container {
+  position: relative;
+  z-index: 1;
+  animation: fadeInUp 0.8s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hero Title */
+section.bg-light h1 {
+  color: #212529 !important;
+  font-weight: 700 !important;
+  font-size: 3rem !important;
+  letter-spacing: -0.5px;
+  margin-bottom: 1rem;
+  animation: fadeInDown 0.8s ease 0.1s backwards;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hero Description */
+section.bg-light .lead {
+  color: #6c757d !important;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  animation: fadeIn 0.8s ease 0.3s backwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Hero Buttons Container */
+section.bg-light .mt-4 {
+  animation: fadeInUp 0.8s ease 0.5s backwards;
+}
+
+/* Primary Hero Button */
+section.bg-light .btn-primary {
+  background: #0d6efd;
+  color: white;
+  border: none;
+  font-weight: 600;
+  padding: 0.875rem 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.2);
+  transition: all 0.2s ease;
+  position: relative;
+  font-size: 1rem;
+  letter-spacing: 0.25px;
+}
+
+section.bg-light .btn-primary:hover {
+  background: #0b5ed7;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(13, 110, 253, 0.3);
+}
+
+/* Secondary Hero Button */
+section.bg-light .btn-outline-secondary {
+  color: #6c757d;
+  border: 1px solid #dee2e6;
+  background: transparent;
+  font-weight: 600;
+  padding: 0.875rem 2rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+  letter-spacing: 0.25px;
+}
+
+section.bg-light .btn-outline-secondary:hover {
+  background: #6c757d;
+  border-color: #6c757d;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(108, 117, 125, 0.2);
+}
+
+/* Features Section */
+section.container {
+  animation: fadeIn 1s ease 0.7s backwards;
+  padding: 3rem 0;
+}
+
+/* Feature Cards */
+.card {
+  border: none;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  overflow: hidden;
+  position: relative;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #0d6efd;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.card:hover::before {
+  transform: scaleX(1);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Card Images */
+.card-img-top {
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .card-img-top {
+  transform: scale(1.05);
+}
+
+/* Card Body */
+.card-body {
+  padding: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.card-title {
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: #212529;
+  margin-bottom: 0.75rem;
+  transition: color 0.2s ease;
+}
+
+.card:hover .card-title {
+  color: #0d6efd;
+}
+
+.card-text {
+  color: #6c757d;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+/* Card Buttons - Primary */
+.card .btn-primary {
+  background: #0d6efd;
+  border: none;
+  color: white;
+  font-weight: 500;
+  padding: 0.625rem 1.5rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(13, 110, 253, 0.2);
+}
+
+.card .btn-primary:hover {
+  background: #0b5ed7;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+
+/* Card Buttons - Outline Primary */
+.card .btn-outline-primary {
+  color: #0d6efd;
+  border: 1px solid #0d6efd;
+  background: transparent;
+  font-weight: 500;
+  padding: 0.625rem 1.5rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.card .btn-outline-primary:hover {
+  background: #0d6efd;
+  border-color: #0d6efd;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.2);
+}
+
+/* Card Buttons - Outline Secondary */
+.card .btn-outline-secondary {
+  color: #6c757d;
+  border: 1px solid #dee2e6;
+  background: transparent;
+  font-weight: 500;
+  padding: 0.625rem 1.5rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.card .btn-outline-secondary:hover {
+  background: #6c757d;
+  border-color: #6c757d;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(108, 117, 125, 0.2);
+}
+
+/* Staggered Card Animations */
+.col-md-4:nth-child(1) .card {
+  animation: fadeInUp 0.6s ease 0.2s backwards;
+}
+
+.col-md-4:nth-child(2) .card {
+  animation: fadeInUp 0.6s ease 0.4s backwards;
+}
+
+.col-md-4:nth-child(3) .card {
+  animation: fadeInUp 0.6s ease 0.6s backwards;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  section.bg-light {
+    min-height: 60vh;
+    padding: 2.5rem 0 !important;
+  }
+
+  section.bg-light h1 {
+    font-size: 2.25rem !important;
+  }
+
+  section.bg-light .lead {
+    font-size: 1.1rem;
+  }
+
+  section.bg-light .btn-primary,
+  section.bg-light .btn-outline-secondary {
+    padding: 0.75rem 1.75rem;
+    font-size: 0.95rem;
+    display: block;
+    width: 100%;
+    margin: 0.25rem 0 !important;
+  }
+
+  .card-img-top {
+    height: 180px;
+  }
+
+  .card-body {
+    padding: 1.25rem;
+  }
+
+  .card-title {
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-width: 576px) {
+  section.bg-light h1 {
+    font-size: 1.875rem !important;
+  }
+
+  section.bg-light .lead {
+    font-size: 1rem;
+  }
+}
+
+/* Subtile floating animation on hover */
+@keyframes subtleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.card:hover {
+  animation: subtleFloat 2s ease-in-out infinite;
+}

@@ -1,0 +1,444 @@
+/* ===== UPDATE FEEDBACK FORM - DESIGN ÉPURÉ ===== */
+
+/* Container principal */
+.update-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 0 1rem;
+  animation: fadeInScale 0.4s ease-out;
+}
+
+/* Titre principal */
+.update-container h2 {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: #212529;
+  letter-spacing: -0.25px;
+}
+
+/* Card container */
+.update-container .card {
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  background: #ffffff;
+  border: 1px solid #e9ecef;
+  transition: all 0.3s ease;
+}
+
+.update-container .card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-1px);
+}
+
+/* Titre de l'événement */
+.update-container .card h4 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #212529;
+  margin-bottom: 20px;
+  text-align: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e9ecef;
+  position: relative;
+}
+
+.update-container .card h4::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 1px;
+  background: #0d6efd;
+}
+
+/* Stars rating - Style minimal */
+.stars {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 20px;
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  border: 1px solid #dee2e6;
+}
+
+.stars span {
+  font-size: 40px;
+  color: #dee2e6;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.05));
+  position: relative;
+}
+
+.stars span:hover {
+  color: #ffc107;
+  transform: scale(1.1);
+}
+
+.stars span.active {
+  color: #ffc107;
+  transform: scale(1.05);
+  animation: starPop 0.3s ease-out;
+}
+
+@keyframes starPop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+/* Textarea - Style sobre */
+.update-container textarea.form-control {
+  width: 100%;
+  min-height: 100px;
+  resize: none;
+  padding: 12px 14px;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #212529;
+  background: #ffffff;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  line-height: 1.5;
+  margin-top: 0;
+}
+
+.update-container textarea.form-control:hover {
+  border-color: #adb5bd;
+  background: #f8f9fa;
+}
+
+.update-container textarea.form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+  outline: none;
+  background: #ffffff;
+}
+
+.update-container textarea.form-control::placeholder {
+  color: #adb5bd;
+  font-weight: 400;
+}
+
+/* Actions buttons */
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #e9ecef;
+}
+
+/* Boutons - Style minimal */
+.update-container .btn {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.update-container .btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.4s ease;
+}
+
+.update-container .btn:hover::before {
+  left: 100%;
+}
+
+/* Bouton Annuler */
+.update-container .btn-secondary {
+  background: #f8f9fa;
+  color: #495057;
+  border: 1px solid #dee2e6;
+}
+
+.update-container .btn-secondary:hover {
+  background: #e9ecef;
+  border-color: #adb5bd;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Bouton Enregistrer */
+.update-container .btn-primary {
+  background: #0d6efd;
+  color: white;
+  box-shadow: 0 2px 6px rgba(13, 110, 253, 0.2);
+}
+
+.update-container .btn-primary:hover {
+  background: #0b5ed7;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(13, 110, 253, 0.3);
+}
+
+.update-container .btn:active {
+  transform: translateY(0);
+}
+
+/* Utility class mt-3 */
+.mt-3 {
+  margin-top: 18px;
+}
+
+/* Responsive - Tablet */
+@media (max-width: 768px) {
+  .update-container {
+    margin: 30px auto;
+    padding: 0 0.75rem;
+  }
+
+  .update-container h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
+  .update-container .card {
+    padding: 24px 20px;
+    border-radius: 10px;
+  }
+
+  .update-container .card h4 {
+    font-size: 1.125rem;
+    margin-bottom: 18px;
+  }
+
+  .stars {
+    gap: 4px;
+    padding: 12px;
+    margin-bottom: 18px;
+  }
+
+  .stars span {
+    font-size: 36px;
+  }
+
+  .update-container textarea.form-control {
+    min-height: 90px;
+    padding: 10px 12px;
+  }
+
+  .actions {
+    gap: 0.75rem;
+    margin-top: 18px;
+    padding-top: 18px;
+  }
+
+  .update-container .btn {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 576px) {
+  .update-container {
+    margin: 20px auto;
+  }
+
+  .update-container h2 {
+    font-size: 1.25rem;
+    margin-bottom: 18px;
+  }
+
+  .update-container .card {
+    padding: 20px 16px;
+    border-radius: 8px;
+  }
+
+  .update-container .card h4 {
+    font-size: 1rem;
+    margin-bottom: 16px;
+  }
+
+  .stars {
+    gap: 3px;
+    padding: 10px;
+    margin-bottom: 16px;
+  }
+
+  .stars span {
+    font-size: 32px;
+  }
+
+  .update-container textarea.form-control {
+    min-height: 80px;
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 16px;
+  }
+
+  .update-container .btn {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Animations */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.98) translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Animation d'entrée progressive */
+.update-container h2 {
+  animation: slideDown 0.4s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.update-container .card {
+  animation: fadeInUp 0.4s ease-out 0.1s both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Focus within effect */
+.update-container .card:focus-within {
+  border-color: #0d6efd;
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.1);
+}
+
+/* Loading state sur le bouton (optionnel) */
+.update-container .btn.loading {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.update-container .btn.loading::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+/* Success animation (optionnel) */
+.update-container .card.success {
+  animation: successPulse 0.4s ease-out;
+  border-color: #198754;
+}
+
+@keyframes successPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.01);
+  }
+}
+
+/* Hover effect sur les étoiles non sélectionnées */
+.stars:hover span:not(.active) {
+  color: #dee2e6;
+}
+
+.stars span:hover ~ span {
+  color: #dee2e6;
+}
+
+/* Compteur de caractères (optionnel) */
+.char-counter {
+  text-align: right;
+  font-size: 0.8rem;
+  color: #adb5bd;
+  margin-top: 6px;
+  font-weight: 400;
+}
+
+/* État vide du feedback */
+.empty-feedback {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: #6c757d;
+  font-size: 1rem;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.empty-feedback::before {
+  content: '🔍';
+  display: block;
+  font-size: 3rem;
+  margin-bottom: 0.75rem;
+  opacity: 0.4;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

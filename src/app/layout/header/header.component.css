@@ -1,0 +1,406 @@
+/* ===== NAVBAR MODERNE ET ÉPURÉE ===== */
+
+/* Navbar principale */
+.custom-navbar {
+  background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 0.75rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid #30363d;
+}
+
+.custom-navbar:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.custom-navbar .container-fluid {
+  padding: 0 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Logo/Brand - Style épuré */
+.navbar-brand.brand-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f0f6fc !important;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+}
+
+.navbar-brand.brand-logo:hover {
+  transform: scale(1.02);
+  color: #58a6ff !important;
+}
+
+.brand-icon {
+  background: rgba(88, 166, 255, 0.1);
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: #58a6ff;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(88, 166, 255, 0.2);
+}
+
+.navbar-brand.brand-logo:hover .brand-icon {
+  background: rgba(88, 166, 255, 0.2);
+  transform: scale(1.05);
+}
+
+/* Navigation Links - Style minimal */
+.navbar-nav {
+  gap: 0.25rem;
+}
+
+.navbar-nav .nav-link {
+  color: #8b949e !important;
+  font-weight: 500;
+  padding: 0.5rem 1rem !important;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.navbar-nav .nav-link::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: #58a6ff;
+  border-radius: 1px;
+  transition: width 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+  background: rgba(88, 166, 255, 0.1);
+  color: #f0f6fc !important;
+}
+
+.navbar-nav .nav-link:hover::before {
+  width: 70%;
+}
+
+.navbar-nav .nav-link.active {
+  background: rgba(88, 166, 255, 0.15);
+  color: #58a6ff !important;
+}
+
+.navbar-nav .nav-link.active::before {
+  width: 70%;
+}
+
+.nav-icon {
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  width: 16px;
+  text-align: center;
+}
+
+/* Icônes Bootstrap pour cohérence */
+.navbar-nav .nav-link i {
+  transition: transform 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover i {
+  transform: translateX(2px);
+}
+
+/* Boutons d'authentification - Style sobre */
+.auth-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: 1rem;
+}
+
+.btn-login,
+.btn-logout {
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+  text-transform: none;
+  position: relative;
+}
+
+.btn-login {
+  background: transparent;
+  color: #8b949e;
+  border: 1px solid #30363d;
+}
+
+.btn-login:hover {
+  background: rgba(88, 166, 255, 0.1);
+  color: #58a6ff;
+  border-color: #58a6ff;
+  transform: translateY(-1px);
+}
+
+.btn-logout {
+  background: transparent;
+  color: #f85149;
+  border: 1px solid #30363d;
+}
+
+.btn-logout:hover {
+  background: rgba(248, 81, 73, 0.1);
+  color: #f85149;
+  border-color: #f85149;
+  transform: translateY(-1px);
+}
+
+/* Toggler pour mobile - Épuré */
+.navbar-toggler {
+  border: 1px solid #30363d;
+  padding: 0.375rem 0.5rem;
+  border-radius: 6px;
+  background: transparent;
+  transition: all 0.2s ease;
+  color: #8b949e;
+}
+
+.navbar-toggler:hover {
+  background: rgba(88, 166, 255, 0.1);
+  border-color: #58a6ff;
+  color: #58a6ff;
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(88, 166, 255, 0.25);
+  outline: none;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%238b949e' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Animation collapse pour mobile */
+.navbar-collapse {
+  transition: all 0.3s ease;
+  background: rgba(13, 17, 23, 0.95);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid #30363d;
+  margin-top: 0.5rem;
+  padding: 1rem;
+  border-radius: 0 0 8px 8px;
+}
+
+/* Responsive - Tablet et Mobile */
+@media (max-width: 991px) {
+  .custom-navbar {
+    padding: 0.5rem 0;
+  }
+
+  .custom-navbar .container-fluid {
+    padding: 0 1rem;
+  }
+
+  .navbar-brand.brand-logo {
+    font-size: 1.25rem;
+  }
+
+  .brand-icon {
+    width: 35px;
+    height: 35px;
+    font-size: 1.1rem;
+  }
+
+  .navbar-nav {
+    padding: 1rem 0;
+    gap: 0;
+  }
+
+  .navbar-nav .nav-link {
+    margin: 0.25rem 0;
+    padding: 0.75rem 1rem !important;
+    border: 1px solid #30363d;
+    background: transparent;
+  }
+
+  .navbar-nav .nav-link:hover {
+    background: rgba(88, 166, 255, 0.1);
+    border-color: #58a6ff;
+  }
+
+  .navbar-nav .nav-link::before {
+    display: none;
+  }
+
+  .auth-buttons {
+    margin-left: 0;
+    margin-top: 0.75rem;
+    flex-direction: column;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .btn-login,
+  .btn-logout {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    text-align: center;
+  }
+}
+
+/* Responsive - Mobile small */
+@media (max-width: 576px) {
+  .custom-navbar .container-fluid {
+    padding: 0 0.75rem;
+  }
+
+  .navbar-brand.brand-logo {
+    font-size: 1.1rem;
+    gap: 0.375rem;
+  }
+
+  .brand-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+  }
+
+  .navbar-nav .nav-link {
+    padding: 0.625rem 0.875rem !important;
+    font-size: 0.85rem;
+  }
+
+  .nav-icon {
+    font-size: 0.9rem;
+  }
+
+  .btn-login,
+  .btn-logout {
+    font-size: 0.85rem;
+    padding: 0.625rem 0.875rem;
+  }
+}
+
+/* Animation au scroll - Navbar qui rétrécit */
+@media (min-width: 992px) {
+  .custom-navbar.scrolled {
+    padding: 0.5rem 0;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  }
+
+  .custom-navbar.scrolled .navbar-brand.brand-logo {
+    font-size: 1.25rem;
+  }
+
+  .custom-navbar.scrolled .brand-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .custom-navbar.scrolled .navbar-nav .nav-link {
+    padding: 0.375rem 0.875rem !important;
+  }
+}
+
+/* Animation d'entrée */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.custom-navbar {
+  animation: slideDown 0.4s ease-out;
+}
+
+/* Effet sur les items de navigation au chargement */
+@keyframes fadeInNav {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.navbar-nav .nav-item {
+  animation: fadeInNav 0.4s ease-out both;
+}
+
+.navbar-nav .nav-item:nth-child(1) { animation-delay: 0.1s; }
+.navbar-nav .nav-item:nth-child(2) { animation-delay: 0.15s; }
+.navbar-nav .nav-item:nth-child(3) { animation-delay: 0.2s; }
+.navbar-nav .nav-item:nth-child(4) { animation-delay: 0.25s; }
+
+.auth-buttons {
+  animation: fadeInNav 0.4s ease-out 0.3s both;
+}
+
+/* Effet glassmorphism au scroll */
+.custom-navbar.scrolled {
+  background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Badge de notification (optionnel) */
+.nav-link .badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: #f85149;
+  color: white;
+  font-size: 0.65rem;
+  padding: 0.125rem 0.375rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+/* Dropdown menu styling (si nécessaire) */
+.dropdown-menu {
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  margin-top: 0.25rem;
+  padding: 0.25rem;
+  background: #161b22;
+}
+
+.dropdown-item {
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  transition: all 0.2s ease;
+  font-weight: 400;
+  color: #8b949e;
+}
+
+.dropdown-item:hover {
+  background: rgba(88, 166, 255, 0.1);
+  color: #f0f6fc;
+}
